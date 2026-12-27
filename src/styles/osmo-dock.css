@@ -1,0 +1,104 @@
+/* Osmo Apple Dock navigation — reproduced for the summary page only */
+.osmo-dock-cloneable {
+  --color-neutral-100: #ffffff;
+  --color-neutral-300: #dedede;
+  --color-dark: #131313;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+}
+
+.osmo-dock-cloneable a {
+  cursor: pointer;
+}
+
+.osmo-dock-cloneable .nav-wrap {
+  z-index: 100;
+  pointer-events: none;
+  justify-content: center;
+  align-items: flex-end;
+  display: flex;
+  position: absolute;
+  inset: 0 0 10vh;
+}
+
+.osmo-dock-cloneable .nav-list {
+  flex-flow: row;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 0;
+  padding-left: 0;
+  display: flex;
+  font-size: 1.4vw;
+}
+
+.osmo-dock-cloneable .nav-item {
+  justify-content: center;
+  align-items: center;
+  width: 5em;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  position: relative;
+}
+
+.osmo-dock-cloneable .nav-item.hover {
+  width: 8em;
+}
+
+.osmo-dock-cloneable .nav-item.sibling-close {
+  width: 7em;
+}
+
+.osmo-dock-cloneable .nav-item.sibling-far {
+  width: 6em;
+}
+
+.osmo-dock-cloneable .nav-item__link {
+  z-index: 1;
+  pointer-events: auto;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  display: flex;
+  position: relative;
+}
+
+.osmo-dock-cloneable img.image,
+.osmo-dock-cloneable svg.image {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.osmo-dock-cloneable svg.image {
+  color: #111111;
+}
+
+.osmo-dock-cloneable .nav-item__tooltip {
+  z-index: 0;
+  background-color: var(--color-neutral-100);
+  opacity: 0;
+  white-space: nowrap;
+  border-radius: 0.25em;
+  padding: 0.4em 0.5em;
+  font-size: 1em;
+  font-weight: 400;
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  top: 0;
+  transform: translate(0, -80%);
+}
+
+.osmo-dock-cloneable .nav-item:hover .nav-item__tooltip {
+  opacity: 1;
+  transform: translate(0, -140%);
+}

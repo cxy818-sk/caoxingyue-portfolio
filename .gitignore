@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local scratch / original media masters
+work/
+outputs/
+
+# Deployment tooling
+.wrangler/
+.vercel/
+
+# Logs
+*.log
+pnpm-debug.log*
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,176 @@
+/* Imagen 风格封面 */
+.imagen-cover {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #fff;
+  color: #0a0a0a;
+  font-family: 'Inter', -apple-system, 'PingFang SC', sans-serif;
+}
+.imagen-stage { position: absolute; inset: 0; }
+.imagen-plane {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.45);
+  will-change: transform, opacity, clip-path;
+}
+.imagen-plane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 布局：中心大图 + 环绕小图（与原项目相似的散落构图） */
+.p1 { width: 34vw; aspect-ratio: 4/5; left: 33vw; top: 12vh; z-index: 4; }
+.p2 { width: 17vw; aspect-ratio: 3/4; left: 62vw; top: 10vh; z-index: 3; }
+.p3 { width: 15vw; aspect-ratio: 1/1; left: 12vw; top: 18vh; z-index: 3; }
+.p4 { width: 16vw; aspect-ratio: 4/5; left: 74vw; top: 46vh; z-index: 2; }
+.p5 { width: 14vw; aspect-ratio: 3/4; left: 18vw; top: 56vh; z-index: 2; }
+.p6 { width: 18vw; aspect-ratio: 16/10; left: 44vw; top: 66vh; z-index: 2; }
+.p7 { width: 12vw; aspect-ratio: 4/5; left: 4vw; top: 6vh; z-index: 1; }
+.imagen-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  pointer-events: none;
+  text-align: center;
+}
+.imagen-title > * { pointer-events: auto; }
+.imagen-title h1 {
+  font-size: clamp(2.2rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin: 0;
+}
+.imagen-title p { margin: 0; color: rgba(0, 0, 0, 0.7); font-size: clamp(0.95rem, 1.2vw, 1.15rem); }
+.imagen-ctas { display: flex; gap: 1rem; margin-top: 0.4rem; }
+.imagen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  border-radius: 999px;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, oklch(0.55 0.2 258), oklch(0.72 0.14 190));
+  cursor: pointer;
+  transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.imagen-btn:hover { filter: brightness(0.92); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5); transform: translateY(-1px); }
+@media (max-width: 767px) {
+  .imagen-plane { border-radius: 14px; }
+  .p1 { width: 62vw; left: 19vw; }
+  .p2, .p3, .p4, .p5, .p6, .p7 { width: 26vw; }
+}
+
+/* WebGPU 封面容器：让 R3F Canvas 只占封面这一屏 */
+.imagen-wgpu-cover {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #ffffff;
+  isolation: isolate;
+}
+.imagen-wgpu-cover canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; }
+
+
+/* 恢复参考代码的原始尺寸：封面就是 1 屏（h-svh），尺寸不做任何改动 */
+.imagen-wgpu-cover {
+  height: 100svh;
+  overflow: clip;
+}
+.imagen-wgpu-cover canvas,
+.imagen-wgpu-cover header {
+  height: 100svh;
+}
+
+/* Portfolio 标题：使用 VariableProximity 组件（可变字重：靠近指针由细变粗）
+   字体用项目内已有的 Roboto Flex（字重轴 100–1000） */
+.imagen-portfolio-title {
+  font-family: "Roboto Flex", "Inter", -apple-system, "PingFang SC", sans-serif;
+  font-variation-settings: 'wght' 500;
+  font-weight: 500;
+}
+.imagen-portfolio-title > * { display: inline-block; }
+
+/* 修正：封面画布不要 fixed（否则会作为“虚影”浮在第二页上）；
+   让它属于第一页，随页面一起上移消失 */
+.imagen-wgpu-cover canvas,
+.imagen-wgpu-cover > div,
+.imagen-wgpu-cover .osmo-ui {
+  position: absolute !important;
+}
+.imagen-wgpu-cover { position: relative !important; overflow: clip !important; }
+
+
+/* 首屏 Portfolio：通体粗体 + 字母依次从上向下落入，随后展示周围图片方块 */
+.portfolio-intro-title,
+.portfolio-intro-title .variable-proximity,
+.portfolio-intro-title .variable-proximity > span,
+.portfolio-intro-title .variable-proximity > span > span {
+  font-family: "Roboto Flex", "Inter", -apple-system, "PingFang SC", sans-serif;
+  font-weight: 900 !important;
+  font-variation-settings: 'wght' 900 !important;
+}
+
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"] {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, -1.05em, 0) rotateX(18deg);
+  transform-origin: 50% 100%;
+  animation: portfolioLetterDrop 0.86s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(1) { animation-delay: 0.14s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(2) { animation-delay: 0.24s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(3) { animation-delay: 0.34s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(4) { animation-delay: 0.44s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(5) { animation-delay: 0.54s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(6) { animation-delay: 0.64s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(7) { animation-delay: 0.74s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(8) { animation-delay: 0.84s; }
+.portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"]:nth-child(9) { animation-delay: 0.94s; }
+
+.portfolio-intro-subtitle {
+  animation: portfolioSubtitleIn 0.9s 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes portfolioLetterDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -1.05em, 0) rotateX(18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+@keyframes portfolioSubtitleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-intro-title .variable-proximity > span:first-child > span[aria-hidden="true"],
+  .portfolio-intro-subtitle {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

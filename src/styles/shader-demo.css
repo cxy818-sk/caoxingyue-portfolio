@@ -1,0 +1,496 @@
+/* ============================================================
+   Shader Showcase —— Codrops《Animating Shaders with GSAP》1:1 移植
+   样式来自原项目 src/css/base.css（选择器统一加 .shader-demo 作用域，
+   背景改为与首页一致的云彩视频 + 蒙版）
+   ============================================================ */
+
+.shader-demo {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: 'Inter', system-ui, -apple-system, 'PingFang SC', sans-serif;
+  font-size: 12px;
+  --color-text: #fff;
+  --color-bg: #000;
+  --color-link: #fff;
+  --color-gray: #959595;
+  --color-accent: #fff;
+  --color-link-hover: #fff;
+  --page-padding: 3vw;
+  --page-padding-vertical: 5vh;
+}
+
+/* ---------- 背景：云彩视频 + 蒙版（与第一页一致） ---------- */
+.shader-demo__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #000;
+}
+.shader-demo__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.58;
+  filter: brightness(0.75) saturate(0.85) blur(1px);
+}
+.shader-demo__mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 78% 62% at 50% 45%, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.84) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.26) 38%, rgba(0, 0, 0, 0.56) 100%);
+}
+
+/* ---------- 加载态（原 body.loading） ---------- */
+.shader-demo .content.loading::before,
+.shader-demo .content.loading::after {
+  content: '';
+  position: absolute;
+  z-index: 10000;
+}
+.shader-demo .content.loading::before {
+  inset: 0;
+  background: #000;
+}
+.shader-demo .content.loading::after {
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 1px;
+  margin: 0 0 0 -50px;
+  background: #fff;
+  animation: shaderLoaderAnim 1.5s ease-in-out infinite alternate forwards;
+}
+@keyframes shaderLoaderAnim {
+  0% { transform: scaleX(0); transform-origin: 0% 50%; }
+  50% { transform: scaleX(1); transform-origin: 0% 50%; }
+  50.1% { transform: scaleX(1); transform-origin: 100% 50%; }
+  100% { transform: scaleX(0); transform-origin: 100% 50%; }
+}
+
+.shader-demo a {
+  text-decoration: none;
+  color: var(--color-link);
+  outline: none;
+  cursor: pointer;
+}
+.shader-demo a:hover {
+  color: var(--color-link-hover);
+}
+
+/* ---------- 顶部信息（原 .frame，改为随区块定位） ---------- */
+.shader-demo .frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  justify-content: space-between;
+  padding: var(--page-padding-vertical) var(--page-padding);
+  z-index: 10;
+  pointer-events: none;
+}
+.shader-demo .frame a,
+.shader-demo .frame nav,
+.shader-demo .frame__center {
+  pointer-events: auto;
+}
+.shader-demo .frame__title {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.1rem;
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+.shader-demo .frame__center {
+  text-align: center;
+}
+.shader-demo .frame__center nav {
+  font-size: clamp(1.25rem, 1.75vw, 2rem);
+  color: var(--color-gray);
+}
+.shader-demo .frame__center nav a {
+  color: var(--color-gray);
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.shader-demo .frame__center nav a.active {
+  color: var(--color-accent);
+}
+.shader-demo .frame__description {
+  color: #fff;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+.shader-demo .frame__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  padding-top: 1.2rem;
+}
+
+/* ---------- 轮播主体（原 .content） ---------- */
+.shader-demo .content {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  z-index: 1;
+}
+.shader-demo .content__carousel {
+  position: absolute;
+  bottom: 8rem;
+  width: 100%;
+}
+.shader-demo .content__carousel-inner {
+  width: fit-content;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-left: 45vw;
+  padding-right: 40vw;
+}
+.shader-demo .content__carousel-inner.centered {
+  align-items: center;
+}
+.shader-demo .content__carousel-inner-static {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+  padding-left: 3vw;
+  padding-right: 3vw;
+}
+.shader-demo .content__carousel img {
+  opacity: 0;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+.shader-demo .content__carousel-inner img {
+  width: 30rem;
+}
+.shader-demo .content__carousel-inner-static img {
+  width: 100%;
+}
+.shader-demo .content__carousel span {
+  display: block;
+  color: #fff;
+}
+.shader-demo .content__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- 底部浮条（原 .floating-bar） ---------- */
+.shader-demo .floating-bar {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(217, 217, 217, 0.9);
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 10;
+}
+.shader-demo .floating-bar__link {
+  padding: 7px 14px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  white-space: nowrap;
+  color: #000;
+}
+.shader-demo .floating-bar__link-back {
+  background-color: #000;
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .shader-demo .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .shader-demo .frame__title {
+    line-height: 1.15;
+    text-align: center;
+  }
+  .shader-demo .frame__description {
+    font-size: 12px;
+    margin-top: 20px;
+  }
+  .shader-demo .content__carousel-inner-static {
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .shader-demo .content__carousel-inner img {
+    width: 28rem;
+  }
+}
+
+/* 点击图片后弹出的第二张图（等第二张图给我后替换 resume-02.png 即可） */
+.shader-popup {
+  /* 在“第二个页面”内部展示（父级是带 relative 的 .shader-demo），
+     避免被全站平滑滚动的 transform 影响而跑到页面最顶部 */
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  cursor: pointer;
+  padding: 4vh 4vw;
+  border-radius: 0;
+}
+.shader-popup img {
+  max-width: 92vw;
+  max-height: 92vh;
+  object-fit: contain;
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* 可滑动的作品集弹层（横向吸附滑动，支持触控板/鼠标拖拽/触屏） */
+.shader-popup--gallery {
+  align-items: center;
+  justify-content: center;
+}
+.shader-gallery {
+  display: flex;
+  flex-direction: column;      /* 上下翻动 */
+  gap: 4vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  padding: 6vh 6vw;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  scrollbar-width: thin;
+  cursor: ns-resize;
+}
+.shader-gallery img {
+  flex: 0 0 auto;
+  max-height: 88%;
+  max-width: 86vw;
+  object-fit: contain;
+  scroll-snap-align: center;
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* 简历弹层：固定在“第二个页面”这一屏的正中间，整张简历可在弹层内部上下滚动 */
+.shader-demo .shader-popup {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 5vh 5vw !important;
+  background: rgba(0, 0, 0, 0.86);
+}
+.shader-demo .shader-popup > img {
+  display: block;
+  margin: auto;
+  width: auto;
+  max-width: min(88vw, 900px);
+  max-height: none;   /* 不压缩高度，靠弹层内部滚动查看完整简历 */
+  height: auto;
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* 360 作品集：统一宽度、加大尺寸、紧贴排列、隐藏滚动条 */
+.shader-demo .shader-gallery {
+  gap: 1.2vh !important;
+  padding: 2vh 0 !important;
+  scrollbar-width: none !important;          /* Firefox */
+  -ms-overflow-style: none !important;       /* 旧版 Edge */
+}
+.shader-demo .shader-gallery::-webkit-scrollbar {
+  display: none !important;                  /* Chrome / Safari */
+  width: 0 !important;
+  height: 0 !important;
+}
+.shader-demo .shader-gallery img {
+  width: min(92vw, 1180px) !important;       /* 每一页宽度完全一致 + 放大 */
+  max-width: none !important;
+  max-height: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  scroll-snap-align: center !important;
+}
+
+/* 第二页：CSS-Only Carousels（iframe 隔离） */
+.carousel-page { position: relative; width: 100%; height: 100svh; background: #0b0b0d; overflow: clip; }
+.carousel-nav {
+  position: absolute; top: 1.2rem; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; align-items: center; gap: .35rem;
+  padding: .45rem 1rem; border-radius: 999px;
+  background: rgba(0,0,0,.55); backdrop-filter: blur(10px);
+  color: #bbb; font-size: 1.05rem;
+}
+.carousel-nav button {
+  background: none; border: 0; color: #aaa; font: inherit; cursor: pointer; padding: 0 .25rem;
+}
+.carousel-nav button.is-active { color: #fff; }
+.carousel-nav button:hover { color: #fff; }
+.carousel-frame { display: block; width: 100%; height: 100svh; border: 0; background: transparent; }
+
+/* 第二页：Cover Page Transition（原版构建页面，整屏嵌入） */
+.cover-demo-page {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: clip;
+  background: #000;
+}
+.cover-demo-frame {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  border: 0;
+  background: #000;
+}
+
+/* 第二页：Cover Page Transition（原版整屏嵌入） */
+.cover-demo-page {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+  background: #fff;
+}
+.cover-demo-frame {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  border: 0;
+  background: #fff;
+}
+
+/* 第二页 iframe：高度由内部页面撑开（不裁掉下方按钮与大图过渡） */
+.cover-demo-page {
+  height: auto !important;
+  min-height: 100svh;
+  overflow: visible !important;
+}
+.cover-demo-frame {
+  height: 100svh; /* 加载后由脚本按内部真实高度覆盖 */
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* 第三页：Swiper + GSAP 滚动轮播（原版页面整屏嵌入） */
+.works-demo-page { position: relative; width: 100%; margin-top: 0; padding-top: 48px; overflow: clip; background: #fff; border: 0; }
+.works-demo-frame { display: block; width: 100%; height: 100svh; border: 0; background: #fff; }
+
+/* 第三页：左右翻页按钮（固定在外层，永久可见） */
+.works-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 950;
+  width: 62px; height: 62px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(0,0,0,.22);
+  background: rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #111; cursor: pointer; transition: .28s;
+}
+.works-nav:hover { background: #fff; transform: translateY(-50%) scale(1.06); }
+.works-nav svg { width: 26px; height: 26px; }
+.works-nav--prev { left: 26px; }
+.works-nav--next { right: 26px; }
+
+/* 第三页 iframe 接收「点击查看」按钮事件；内部滚轮会转发给外层页面 */
+.works-demo-frame { pointer-events: auto; }
+
+/* 长图打开时隐藏整个顶部导航栏、栏目和音乐按钮 */
+body.long-image-open .nav,
+body.long-image-open .gooey-site-header {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 作品长图弹层（外层页面，铺满整屏） */
+.long-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.88);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4vh 0;
+}
+.long-overlay img {
+  display: block;
+  margin: 0 auto;
+  width: min(92vw, 1200px);
+  height: auto;
+}
+
+.long-overlay__video {
+  display: block;
+  width: min(92vw, 1200px);
+  max-height: 78vh;
+  margin: 0 auto;
+  background: #000;
+  object-fit: contain;
+  aspect-ratio: 16 / 9;
+}
+.long-overlay__close {
+  position: fixed;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.28s;
+}
+.long-overlay__close:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+}
+.long-overlay__close--right {
+  left: auto;
+  right: 28px;
+}

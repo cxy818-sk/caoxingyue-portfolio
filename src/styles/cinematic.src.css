@@ -1,0 +1,17 @@
+/* Tailwind 入口：仅为 Codrops「Cinematic 3D Scroll」第一页生成样式，
+   只扫描演示页相关源文件，避免影响站点其余样式。 */
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+
+@source '../components/loader.tsx';
+@source '../components/codrops-frame.tsx';
+@source '../components/pages/variant-1/cylinder-carousel.tsx';
+@source '../lib/variant-1/utils.ts';
+
+/* Imagen 封面用到的类 */
+@source '../imagen';
+@source '../components/ImagenPageCover.jsx';
+@theme inline {
+  --font-sans: var(--font-sans);
+}
+

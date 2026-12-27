@@ -1,0 +1,464 @@
+/* ============================================================
+   导航栏
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    backdrop-filter 0.45s;
+}
+.nav.is-scrolled {
+  background: rgba(6, 7, 10, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  border-bottom-color: var(--line);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 86px;
+}
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  transition: opacity 0.3s;
+}
+.nav-logo:hover {
+  opacity: 0.75;
+}
+.nav-logo-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.nav-logo-latin {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.34em;
+  color: var(--text-3);
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 15px;
+  color: var(--text-2);
+  transition: color 0.3s, background 0.3s;
+}
+.nav-link .idx {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  transition: color 0.3s;
+}
+.nav-link .label-en {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.nav-link:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+.nav-link:hover .idx {
+  color: var(--accent);
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 22px;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+}
+.cta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-2);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.nav-cta:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 26px -8px rgba(143, 160, 255, 0.6);
+  transform: translateY(-1px);
+}
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-inner {
+    height: 72px;
+  }
+}
+
+/* 导航栏音乐按钮（替换原「联系我」） */
+button.nav-cta.nav-music {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.nav-music__icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.nav-music.is-playing {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 22px -6px rgba(99, 226, 214, 0.8);
+}
+.nav-music.is-playing .nav-music__icon {
+  animation: musicPulse 1.4s ease-in-out infinite;
+}
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.7; }
+}
+
+/* 白色封面上的导航：用深色，避免"看不见 / 滚下去才出现" */
+body.nav-on-light .nav-logo-name { color: #0a0a0a; }
+body.nav-on-light .nav-logo-latin,
+body.nav-on-light .nav-link .label-en { color: rgba(0, 0, 0, 0.45); }
+body.nav-on-light .nav-link { color: rgba(0, 0, 0, 0.72); }
+body.nav-on-light .nav-link .idx { color: rgba(0, 0, 0, 0.5); }
+body.nav-on-light .nav-link:hover { color: #0a0a0a; background: rgba(0, 0, 0, 0.05); }
+body.nav-on-light .nav-cta.nav-music { border-color: rgba(0, 0, 0, 0.25); color: #0a0a0a; }
+body.nav-on-light .nav.is-scrolled { background: transparent; border-bottom-color: transparent; backdrop-filter: none; }
+
+/* 导航只剩音乐按钮时，靠右显示 */
+.nav-inner {
+  justify-content: flex-end;
+}
+.nav-cta.nav-music {
+  margin-left: auto;
+}
+
+/* 顶部三个部分：自我介绍 / 作品展示 / 总结 */
+.nav-sections {
+  margin-left: auto;
+  margin-right: 1.4rem;
+  display: flex;
+  gap: 1.6rem;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+.nav-sections a { color: rgba(0,0,0,0.72); transition: color .3s; }
+.nav-sections a:hover { color: #0a0a0a; }
+body:not(.nav-on-light) .nav-sections a { color: rgba(255,255,255,0.72); }
+body:not(.nav-on-light) .nav-sections a:hover { color: #fff; }
+@media (max-width: 900px) { .nav-sections { display: none; } }
+
+/* 三个部分：第一页不显示；进入第二页才淡入；当前页放大 + 橙色小条 */
+.nav-sections {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+body:not(.nav-on-light) .nav-sections {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.nav-sections a {
+  position: relative;
+  padding-bottom: 6px;
+  transition: font-size .35s cubic-bezier(.16,1,.3,1), color .3s, font-weight .3s;
+}
+.nav-sections a.is-active {
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.nav-sections a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: #ff6a00;
+}
+body:not(.nav-on-light) .nav-sections a.is-active { color: #fff; }
+
+
+/* GooeyNav 页头：第一页不显示，进入第二页后出现 */
+.gooey-site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 7px clamp(16px, 3vw, 36px);
+  pointer-events: none;
+  background: #ffffff;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.gooey-site-header .gooey-nav--framed {
+  padding: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.gooey-site-header .gooey-nav__rim {
+  display: none !important;
+}
+.gooey-header-shell {
+  position: relative;
+  width: min(920px, calc(100vw - 48px));
+  margin: 0 auto;
+  pointer-events: auto;
+}
+.gooey-site-header .gooey-nav {
+  width: 100%;
+  pointer-events: auto;
+}
+.gooey-header-shell .gooey-music {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #111111;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(-50%);
+}
+.gooey-header-shell .gooey-music:hover {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.65;
+  transform: translateY(-50%) scale(1.04);
+}
+.gooey-header-shell .gooey-music.is-playing {
+  color: #111111;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.gooey-site-header .gooey-nav__stage {
+  width: 100%;
+}
+.gooey-site-header .gooey-nav__list:not(.gooey-nav__list--active) {
+  justify-content: center;
+}
+.gooey-site-header
+  .gooey-nav__list:not(.gooey-nav__list--active)
+  .gooey-nav__item[data-active]
+  .gooey-nav__link {
+  color: var(--gn-active-ink);
+}
+
+
+/* 简洁页头：去掉椭圆高亮，当前页改为加粗 + 黑色下划线 */
+.gooey-site-header .gooey-nav__canvas,
+.gooey-site-header .gooey-nav__fallback,
+.gooey-site-header .gooey-nav__list--active {
+  display: none !important;
+}
+
+.gooey-site-header .gooey-nav__list:not(.gooey-nav__list--active) {
+  gap: clamp(10px, 2vw, 28px);
+}
+
+.gooey-site-header .gooey-nav__link {
+  position: relative;
+  padding: 4px 7px 6px;
+  border-radius: 0;
+  color: #5d5d5d;
+  font-weight: 500;
+  transition: color 0.25s ease, font-weight 0.25s ease;
+}
+
+.gooey-site-header .gooey-nav__item[data-active] .gooey-nav__link {
+  color: #111111;
+  font-weight: 700;
+}
+
+.gooey-site-header .gooey-nav__item[data-active] .gooey-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 1px;
+  height: 2px;
+  background: #111111;
+}
+
+.gooey-header-shell .nav-music__icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.gooey-header-shell .nav-music__play {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.gooey-header-shell .nav-music__bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.gooey-header-shell .nav-music__bars i {
+  display: block;
+  width: 2px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: 50% 50%;
+  animation: navSoundWave 0.8s ease-in-out infinite alternate;
+}
+
+.gooey-header-shell .nav-music__bars i:nth-child(2) {
+  height: 13px;
+  animation-delay: -0.28s;
+}
+
+.gooey-header-shell .nav-music__bars i:nth-child(3) {
+  height: 10px;
+  animation-delay: -0.5s;
+}
+
+.gooey-header-shell .nav-music__bars i:nth-child(4) {
+  height: 6px;
+  animation-delay: -0.15s;
+}
+
+@keyframes navSoundWave {
+  0% { transform: scaleY(0.42); }
+  100% { transform: scaleY(1); }
+}
+
+.gooey-header-shell .gooey-music.is-playing .nav-music__bars i {
+  animation-duration: 0.62s;
+}
+
+
+/* 播放键只保留图标，不要圆形底和外描边 */
+button.nav-cta.gooey-music {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+button.nav-cta.gooey-music:hover,
+button.nav-cta.gooey-music.is-playing {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+/* 轻量页头：移除隐藏的 WebGL 导航引擎，视觉与交互保持不变 */
+.site-header-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.site-header-nav__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header-nav__item {
+  display: flex;
+}
+
+.site-header-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px 6px;
+  color: #5d5d5d;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.25s ease, font-weight 0.25s ease;
+}
+
+.site-header-nav__link:hover {
+  color: #111111;
+}
+
+.site-header-nav__link.is-active {
+  color: #111111;
+  font-weight: 700;
+}
+
+.site-header-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 1px;
+  height: 2px;
+  background: #111111;
+}
